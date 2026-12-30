@@ -173,6 +173,12 @@
       "fingerprint": "neon arcade nights::acid lime|hot pink|midnight void::#0f051d|#ccff00|#ff007f",
       "bands": "acid lime (#CCFF00), hot pink (#FF007F), midnight void (#0F051D)",
       "published_at": "2026-10-19T19:40:14.354226+00:00"
+    },
+    {
+      "theme": "Wildflower Solarium",
+      "fingerprint": "wildflower solarium::bellflower|nectarine|cypress::#253d32|#c4b9e2|#f89b73",
+      "bands": "bellflower (#C4B9E2), nectarine (#F89B73), cypress (#253D32)",
+      "published_at": "2026-12-30T20:35:45.070427+00:00"
     }
   ]
 }
