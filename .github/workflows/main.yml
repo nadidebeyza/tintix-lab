@@ -50,6 +50,8 @@ jobs:
           BRAND_NAME: ${{ secrets.BRAND_NAME }}
           BRAND_HASHTAG: ${{ secrets.BRAND_HASHTAG }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
+          # Backup image hosting when Catbox/Litterbox/Uguu are down
+          GITHUB_TOKEN: ${{ github.token }}
         run: python story.py
 
       - name: Commit history changes
@@ -105,6 +107,8 @@ jobs:
           BRAND_NAME: ${{ secrets.BRAND_NAME }}
           BRAND_HASHTAG: ${{ secrets.BRAND_HASHTAG }}
           WATERMARK_TEXT: ${{ secrets.WATERMARK_TEXT }}
+          # Backup image hosting when Catbox/Litterbox/Uguu are down
+          GITHUB_TOKEN: ${{ github.token }}
         run: python main.py
 
       - name: Commit history changes

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import os
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -102,11 +104,62 @@ def _upload_to_uguu(file_path: Path) -> str:
     return url
 
 
+def _upload_to_github(file_path: Path) -> str:
+    """
+    Host the image in this (public) repo, on a dedicated single-commit branch.
+
+    The branch is force-replaced with a parentless commit on every upload, so main
+    is untouched and old images don't pile up in branch history. The URL is pinned
+    to the commit SHA, so a cached older image can never be served.
+    """
+    print("Uploading image to GitHub...")
+    repo = os.environ["GITHUB_REPOSITORY"]
+    api = f"https://api.github.com/repos/{repo}/git"
+    headers = {
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+        "Accept": "application/vnd.github+json",
+    }
+
+    def call(method: str, path: str, body: dict) -> requests.Response:
+        return requests.request(
+            method, f"{api}/{path}", json=body, headers=headers, timeout=60
+        )
+
+    def create(path: str, body: dict) -> str:
+        response = call("POST", path, body)
+        response.raise_for_status()
+        return response.json()["sha"]
+
+    content = base64.b64encode(file_path.read_bytes()).decode("ascii")
+    blob = create("blobs", {"content": content, "encoding": "base64"})
+    entry = {"path": file_path.name, "mode": "100644", "type": "blob", "sha": blob}
+    tree = create("trees", {"tree": [entry]})
+    commit = create(
+        "commits", {"message": f"Host {file_path.name}", "tree": tree, "parents": []}
+    )
+
+    # One branch per image, so parallel post/story jobs don't overwrite each other.
+    branch = f"media-{file_path.stem}"
+    response = call("PATCH", f"refs/heads/{branch}", {"sha": commit, "force": True})
+    if response.status_code in (404, 422):  # Branch doesn't exist yet.
+        response = call("POST", "refs", {"ref": f"refs/heads/{branch}", "sha": commit})
+    response.raise_for_status()
+
+    url = f"https://raw.githubusercontent.com/{repo}/{commit}/{file_path.name}"
+    for _ in range(5):  # New commits can take a moment to become readable.
+        if _verify_public_image_url(url):
+            break
+        time.sleep(3)
+    print(f"Hosted at GitHub — {url}")
+    return url
+
+
 def get_public_image_url(file_path: Path) -> str:
     """
     Upload and return an Instagram-compatible direct image URL.
 
-    Uses IMAGE_PUBLIC_BASE_URL when set, otherwise Catbox → Litterbox → Uguu.
+    Uses IMAGE_PUBLIC_BASE_URL when set, otherwise Catbox → Litterbox → Uguu,
+    then GitHub when running in Actions (GITHUB_TOKEN + GITHUB_REPOSITORY).
     """
     base_url = os.getenv("IMAGE_PUBLIC_BASE_URL", "").rstrip("/")
     if base_url:
@@ -117,6 +170,8 @@ def get_public_image_url(file_path: Path) -> str:
         ("Litterbox", _upload_to_litterbox),
         ("Uguu", _upload_to_uguu),
     ]
+    if os.getenv("GITHUB_TOKEN") and os.getenv("GITHUB_REPOSITORY"):
+        uploaders.append(("GitHub", _upload_to_github))
     errors: list[str] = []
 
     for name, upload in uploaders:
