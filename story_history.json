@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "theme": "moss & mauve",
-      "fingerprint": "moss & mauve::mauve dust|moss|blackberry::#4e2a38|#8f9e8b|#bfa3a4",
-      "bands": "mauve dust (#BFA3A4), moss (#8F9E8B), blackberry (#4E2A38)",
-      "published_at": "2026-09-17T12:54:32.407844+00:00"
-    },
-    {
       "theme": "Retro Vinyl",
       "fingerprint": "retro vinyl::butter|juniper|rust::#6b8e8f|#904124|#fde8c5",
       "bands": "butter (#FDE8C5), juniper (#6B8E8F), rust (#904124)",
@@ -179,6 +173,12 @@
       "fingerprint": "neon desert mirage::cactus|sand|magenta::#4a7c59|#eed7c5|#ff007f",
       "bands": "cactus (#4A7C59), sand (#EED7C5), magenta (#FF007F)",
       "published_at": "2026-10-19T14:31:00.510861+00:00"
+    },
+    {
+      "theme": "Vintage Conservatory",
+      "fingerprint": "vintage conservatory::lychee|spearmint|mulberry::#4a1b2d|#8ec29f|#f7b7bc",
+      "bands": "lychee (#F7B7BC), spearmint (#8EC29F), mulberry (#4A1B2D)",
+      "published_at": "2026-12-30T14:59:33.476667+00:00"
     }
   ]
 }
