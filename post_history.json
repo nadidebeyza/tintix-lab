@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "theme": "Midnight Berry",
-      "fingerprint": "midnight berry::lavender|plum|midnight::#2c223b|#8c5c82|#e2d9f3",
-      "bands": "lavender (#E2D9F3), plum (#8C5C82), midnight (#2C223B)",
-      "published_at": "2026-09-17T12:53:37.979747+00:00"
-    },
-    {
       "theme": "Matcha Forest Vibe",
       "fingerprint": "matcha forest vibe::matcha|linen|pine::#3a5a40|#a4b494|#f4f1ea",
       "bands": "matcha (#A4B494), linen (#F4F1EA), pine (#3A5A40)",
@@ -179,6 +173,12 @@
       "fingerprint": "wildflower solarium::bellflower|nectarine|cypress::#253d32|#c4b9e2|#f89b73",
       "bands": "bellflower (#C4B9E2), nectarine (#F89B73), cypress (#253D32)",
       "published_at": "2026-12-30T20:35:45.070427+00:00"
+    },
+    {
+      "theme": "Subversive Yuzu & Plum",
+      "fingerprint": "subversive yuzu & plum::yuzu|hyacinth|plum::#331c2c|#b899c4|#d9e28c",
+      "bands": "yuzu (#D9E28C), hyacinth (#B899C4), plum (#331C2C)",
+      "published_at": "2026-12-31T20:47:40.258498+00:00"
     }
   ]
 }
