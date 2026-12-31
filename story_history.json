@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "theme": "Retro Vinyl",
-      "fingerprint": "retro vinyl::butter|juniper|rust::#6b8e8f|#904124|#fde8c5",
-      "bands": "butter (#FDE8C5), juniper (#6B8E8F), rust (#904124)",
-      "published_at": "2026-09-18T12:09:40.707899+00:00"
-    },
-    {
       "theme": "Submarine Dream",
       "fingerprint": "submarine dream::seafoam|periwinkle|abyss::#1e2a4a|#bbc6ec|#c4e3d8",
       "bands": "seafoam (#C4E3D8), periwinkle (#BBC6EC), abyss (#1E2A4A)",
@@ -179,6 +173,12 @@
       "fingerprint": "vintage conservatory::lychee|spearmint|mulberry::#4a1b2d|#8ec29f|#f7b7bc",
       "bands": "lychee (#F7B7BC), spearmint (#8EC29F), mulberry (#4A1B2D)",
       "published_at": "2026-12-30T14:59:33.476667+00:00"
+    },
+    {
+      "theme": "Copenhagen Loft",
+      "fingerprint": "copenhagen loft::buttercup|larkspur|rhubarb::#7e2629|#a4b9d6|#f8e2a6",
+      "bands": "buttercup (#F8E2A6), larkspur (#A4B9D6), rhubarb (#7E2629)",
+      "published_at": "2026-12-31T15:15:28.463010+00:00"
     }
   ]
 }
