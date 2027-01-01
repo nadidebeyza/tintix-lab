@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "theme": "Matcha Forest Vibe",
-      "fingerprint": "matcha forest vibe::matcha|linen|pine::#3a5a40|#a4b494|#f4f1ea",
-      "bands": "matcha (#A4B494), linen (#F4F1EA), pine (#3A5A40)",
-      "published_at": "2026-09-17T19:59:19.742239+00:00"
-    },
-    {
       "theme": "Sunset Desert Mirage",
       "fingerprint": "sunset desert mirage::terracotta|sage|mustard::#8ea89d|#d66853|#e0a96d",
       "bands": "terracotta (#D66853), sage (#8EA89D), mustard (#E0A96D)",
@@ -179,6 +173,12 @@
       "fingerprint": "subversive yuzu & plum::yuzu|hyacinth|plum::#331c2c|#b899c4|#d9e28c",
       "bands": "yuzu (#D9E28C), hyacinth (#B899C4), plum (#331C2C)",
       "published_at": "2026-12-31T20:47:40.258498+00:00"
+    },
+    {
+      "theme": "Stockholm Studio Archive",
+      "fingerprint": "stockholm studio archive::slate|marigold|oxblood::#481b23|#96acbc|#e2ac64",
+      "bands": "slate (#96ACBC), marigold (#E2AC64), oxblood (#481B23)",
+      "published_at": "2027-01-01T21:11:20.823702+00:00"
     }
   ]
 }
