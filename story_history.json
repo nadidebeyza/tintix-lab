@@ -1,12 +1,6 @@
 {
   "entries": [
     {
-      "theme": "Submarine Dream",
-      "fingerprint": "submarine dream::seafoam|periwinkle|abyss::#1e2a4a|#bbc6ec|#c4e3d8",
-      "bands": "seafoam (#C4E3D8), periwinkle (#BBC6EC), abyss (#1E2A4A)",
-      "published_at": "2026-09-19T11:52:56.835927+00:00"
-    },
-    {
       "theme": "Nordic Cabin",
       "fingerprint": "nordic cabin::fog|oat|spruce::#2c423b|#d2dde6|#e6ddd1",
       "bands": "fog (#D2DDE6), oat (#E6DDD1), spruce (#2C423B)",
@@ -179,6 +173,12 @@
       "fingerprint": "copenhagen loft::buttercup|larkspur|rhubarb::#7e2629|#a4b9d6|#f8e2a6",
       "bands": "buttercup (#F8E2A6), larkspur (#A4B9D6), rhubarb (#7E2629)",
       "published_at": "2026-12-31T15:15:28.463010+00:00"
+    },
+    {
+      "theme": "Neon Alpine",
+      "fingerprint": "neon alpine::glacier|pine|laser::#1b4d3e|#8ce5f2|#ff3366",
+      "bands": "glacier (#8CE5F2), pine (#1B4D3E), laser (#FF3366)",
+      "published_at": "2027-01-01T15:42:12.362257+00:00"
     }
   ]
 }
